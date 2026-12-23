@@ -1,0 +1,565 @@
+{
+  "name": "SwiftMart design system",
+  "version": "0.3.0",
+  "generated": "do not edit; run scripts/ai-manifest.mjs",
+  "rules": [
+    "Use only these components and semantic tokens; never primitives (--sm-color-base-ink) or raw values.",
+    "Every amount goes through Money with integer cents.",
+    "Status is a dot plus a word (StatusBadge); never colour alone.",
+    "Wrap screens in data-surface=\"till\" | \"store\" | \"till-hc\".",
+    "Copy follows design-work/system/2026-12-22-content-system.md."
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "description": "Every action at the till and in the store. Story names match the Figma variants.",
+      "import": "import { Button } from \"@swiftmart/components/button\";",
+      "figmaNode": "102:514",
+      "contentPattern": "Button label",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Figma: label. Verb + object, with the amount for money actions (\"Refund KES 65.00\")."
+        },
+        {
+          "name": "variant",
+          "type": "\"primary\" | \"pay\" | \"secondary\" | \"subtle\" | \"danger\" | \"quiet-danger\" | \"ghost\"",
+          "required": false,
+          "description": "Figma: tone. pay is mango and only for the action that moves money. One primary or pay per screen; danger for voids and refunds."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "description": "Figma: size. sm 48, md 56, lg 64 px high."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "description": "Figma: state=loading. Sets aria-busy; pass the in-progress label, e.g. \"Sending…\"."
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false,
+          "description": "Stretch to the container width (sheet and action bar buttons)."
+        }
+      ]
+    },
+    {
+      "name": "Dialog",
+      "description": "Containers/Dialog. One question before an action that can't be undone. Focus starts on the safe choice.",
+      "import": "import { Dialog } from \"@swiftmart/components/dialog\";",
+      "figmaNode": "108:766",
+      "contentPattern": null,
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"danger\"",
+          "required": false,
+          "description": "Figma: tone. danger only for destructive actions."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "The question: \"Void this sale?\""
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "required": true,
+          "description": "The effect, with numbers: \"All 5 items are removed and no money is taken.\""
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "required": true,
+          "description": "Says what happens: \"Void sale\". Never OK or Yes."
+        },
+        {
+          "name": "dismissLabel",
+          "type": "string",
+          "required": true,
+          "description": "Keeps things as they are: \"Keep sale\". Never Cancel alone or No."
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "required": true,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Sheet",
+      "description": "Containers/Sheet. Slides up for payment, refund and approval; focus stays inside. Not for short confirmations (Dialog).",
+      "import": "import { Sheet } from \"@swiftmart/components/sheet\";",
+      "figmaNode": "108:772",
+      "contentPattern": null,
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"half\" | \"full\"",
+          "required": false,
+          "description": "Figma: size."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Buttons along the bottom, e.g. Cancel + Send M-Pesa prompt."
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "closeBlockedReason",
+          "type": "string",
+          "required": false,
+          "description": "While an M-Pesa prompt is pending, closing is blocked and the sheet says why (Figma spec)."
+        }
+      ]
+    },
+    {
+      "name": "Banner",
+      "description": "Feedback/Banner. A message about the whole screen that stays until the situation changes. Not for one field (Inline message) or brief confirmations (Toast).",
+      "import": "import { Banner } from \"@swiftmart/components/banner\";",
+      "figmaNode": "102:1130",
+      "contentPattern": "Notification / banner",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"info\" | \"success\" | \"pending\" | \"danger\"",
+          "required": true,
+          "description": "Figma: tone. danger is announced at once (role=alert); the others politely (role=status)."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "State in 2–4 words: \"You're offline\"."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "What still works or what to do."
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Optional action, usually a ghost Button."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "StatusBadge",
+      "description": "Feedback/Status badge. Sale, Payment part and Refund states. A dot plus a word. Not a button.",
+      "import": "import { StatusBadge } from \"@swiftmart/components/status-badge\";",
+      "figmaNode": "2:62",
+      "contentPattern": "Payment state",
+      "props": [
+        {
+          "name": "status",
+          "type": "\"success\" | \"pending\" | \"danger\" | \"info\" | \"neutral\"",
+          "required": true,
+          "description": "Figma: status."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Figma: label. Always the state in lexicon words (\"Paid\", \"Checking\", \"Not paid\"), so colour is never the only cue."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "PinPad",
+      "description": "Inputs/PIN pad. Staff sign-in and manager approval. Digits are never shown; hardware number keys work.",
+      "import": "import { PinPad } from \"@swiftmart/components/pin-pad\";",
+      "figmaNode": "16:379",
+      "contentPattern": null,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "\"Enter your PIN\" or \"Manager PIN to approve\"."
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "required": false,
+          "description": "Who and where: \"Sarah K. · Nairobi CBD till 2\"."
+        },
+        {
+          "name": "onComplete",
+          "type": "(pin: string) => void",
+          "required": true,
+          "description": "Called with the 4 digits once complete. The pad clears itself; the caller checks the PIN."
+        },
+        {
+          "name": "triesLeft",
+          "type": "number",
+          "required": false,
+          "description": "Figma: state=error. Tries left after a wrong PIN (from the server)."
+        },
+        {
+          "name": "lockedMessage",
+          "type": "string",
+          "required": false,
+          "description": "Figma: state=locked. Why and until when: \"Locked after 3 wrong tries. Ask a manager, or try again at 21:45.\""
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "required": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "TextField",
+      "description": "Inputs/Text field. Single line with label and helper. Not for till amounts (Amount keypad) or long text (Textarea).",
+      "import": "import { TextField } from \"@swiftmart/components/text-field\";",
+      "figmaNode": "102:1094",
+      "contentPattern": null,
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Noun, no colon: \"Phone number\"."
+        },
+        {
+          "name": "type",
+          "type": "\"text\" | \"phone\"",
+          "required": false,
+          "description": "Figma: type. phone adds the +254 prefix and a numeric keyboard."
+        },
+        {
+          "name": "helper",
+          "type": "string",
+          "required": false,
+          "description": "Format or why: \"The 9 digits after +254\". Hidden while an error shows."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Figma: state=error. What to fix: \"Enter 9 digits after +254, e.g. 712 345 678\"."
+        }
+      ]
+    },
+    {
+      "name": "AmountKeypad",
+      "description": "Commerce/Amount keypad. Cash tendered and refund amounts; the pad does the sums so the cashier never does.",
+      "import": "import { AmountKeypad } from \"@swiftmart/components/amount-keypad\";",
+      "figmaNode": "16:264",
+      "contentPattern": null,
+      "props": [
+        {
+          "name": "mode",
+          "type": "\"cash_tender\" | \"refund_amount\"",
+          "required": true,
+          "description": "Figma: mode."
+        },
+        {
+          "name": "cents",
+          "type": "number",
+          "required": true,
+          "description": "Current amount in integer cents (controlled). Keys enter whole shillings."
+        },
+        {
+          "name": "onChange",
+          "type": "(cents: number) => void",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "balanceDueCents",
+          "type": "number",
+          "required": false,
+          "description": "cash_tender: what the shopper still owes, so the pad shows change or what's short."
+        },
+        {
+          "name": "maxCents",
+          "type": "number",
+          "required": false,
+          "description": "refund_amount: the most that can be refunded (what was paid on this sale)."
+        }
+      ]
+    },
+    {
+      "name": "Money",
+      "description": "Commerce/Money. Every amount on screen goes through this, so format and tabular figures never drift.",
+      "import": "import { Money } from \"@swiftmart/components/money\";",
+      "figmaNode": "15:187",
+      "contentPattern": "Money formats",
+      "props": [
+        {
+          "name": "cents",
+          "type": "number",
+          "required": true,
+          "description": "Amount in cents (integer). Negative for refunds; Figma tone=negative follows from the sign."
+        },
+        {
+          "name": "size",
+          "type": "\"small\" | \"body\" | \"row\" | \"amount\"",
+          "required": false,
+          "description": "Figma: size. small (14), body (16), row (20, list and line totals), amount (32, the total to pay)."
+        },
+        {
+          "name": "showNote",
+          "type": "boolean",
+          "required": false,
+          "description": "Figma: showNote. Adds \"incl. VAT 16%\" under a total."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "PaymentPartRow",
+      "description": "Commerce/Payment part row. One way the shopper pays part of a sale. A sent prompt has no buttons: it can't be cancelled (agreed 2026-12-23). The state change is announced in a live region.",
+      "import": "import { PaymentPartRow } from \"@swiftmart/components/payment-part-row\";",
+      "figmaNode": "2:175",
+      "contentPattern": "Payment state",
+      "props": [
+        {
+          "name": "method",
+          "type": "\"mpesa\" | \"cash\" | \"card\"",
+          "required": true,
+          "description": "Figma: method."
+        },
+        {
+          "name": "state",
+          "type": "\"draft\" | \"prompt_sent\" | \"checking\" | \"confirmed\" | \"failed\" | \"cancelled\" | \"reversed\"",
+          "required": true,
+          "description": "Figma: state. Follows the Payment part state machine; cash has no prompt_sent or checking."
+        },
+        {
+          "name": "cents",
+          "type": "number",
+          "required": true,
+          "description": "Amount of this part in cents."
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "required": false,
+          "description": "Shopper's phone for M-Pesa; shown masked."
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": false,
+          "description": "Confirmation code (M-Pesa) or approval code (card). Required when confirmed."
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "description": "Why it failed, in plain words: \"Shopper cancelled the prompt\"."
+        },
+        {
+          "name": "secondsLeft",
+          "type": "number",
+          "required": false,
+          "description": "Seconds left on the prompt (prompt_sent)."
+        },
+        {
+          "name": "onSend",
+          "type": "() => void",
+          "required": false,
+          "description": "draft → send the prompt (M-Pesa/card) or confirm cash."
+        },
+        {
+          "name": "onCheckStatus",
+          "type": "() => void",
+          "required": false,
+          "description": "checking → ask the provider again."
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void",
+          "required": false,
+          "description": "failed → try again."
+        },
+        {
+          "name": "anotherPromptPending",
+          "type": "boolean",
+          "required": false,
+          "description": "True while another M-Pesa part of the same sale is prompt_sent or checking: Send is withheld."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "semanticTokens": [
+    "--sm-border-width-accent",
+    "--sm-border-width-default",
+    "--sm-border-width-focus",
+    "--sm-border-width-selected",
+    "--sm-color-bg-canvas",
+    "--sm-color-bg-inverse",
+    "--sm-color-bg-inverse-raised",
+    "--sm-color-bg-subtle",
+    "--sm-color-bg-surface",
+    "--sm-color-border-focus",
+    "--sm-color-border-strong",
+    "--sm-color-border-subtle",
+    "--sm-color-brand-accent",
+    "--sm-color-brand-accent-hover",
+    "--sm-color-brand-accent-soft",
+    "--sm-color-brand-default",
+    "--sm-color-brand-hover",
+    "--sm-color-overlay-scrim",
+    "--sm-color-status-danger-bg",
+    "--sm-color-status-danger-fg",
+    "--sm-color-status-info-bg",
+    "--sm-color-status-info-fg",
+    "--sm-color-status-neutral-bg",
+    "--sm-color-status-neutral-fg",
+    "--sm-color-status-pending-bg",
+    "--sm-color-status-pending-fg",
+    "--sm-color-status-success-bg",
+    "--sm-color-status-success-fg",
+    "--sm-color-text-accent",
+    "--sm-color-text-disabled",
+    "--sm-color-text-on-accent",
+    "--sm-color-text-on-brand",
+    "--sm-color-text-on-inverse",
+    "--sm-color-text-on-inverse-muted",
+    "--sm-color-text-primary",
+    "--sm-color-text-secondary",
+    "--sm-density-card-padding",
+    "--sm-density-control-height",
+    "--sm-density-list-gap",
+    "--sm-density-row-height",
+    "--sm-elevation-overlay",
+    "--sm-elevation-raised",
+    "--sm-font-family-display",
+    "--sm-font-family-ui",
+    "--sm-font-feature-tabular",
+    "--sm-font-line-height-amount",
+    "--sm-font-line-height-body",
+    "--sm-font-line-height-body-sm",
+    "--sm-font-line-height-caption",
+    "--sm-font-line-height-display",
+    "--sm-font-line-height-heading-hero",
+    "--sm-font-line-height-heading-lg",
+    "--sm-font-line-height-heading-md",
+    "--sm-font-line-height-heading-sm",
+    "--sm-font-line-height-number-lg",
+    "--sm-font-line-height-number-md",
+    "--sm-font-line-height-number-xl",
+    "--sm-font-line-height-title",
+    "--sm-font-line-height-title-sm",
+    "--sm-font-size-amount",
+    "--sm-font-size-body",
+    "--sm-font-size-body-sm",
+    "--sm-font-size-caption",
+    "--sm-font-size-display",
+    "--sm-font-size-heading-hero",
+    "--sm-font-size-heading-lg",
+    "--sm-font-size-heading-md",
+    "--sm-font-size-heading-sm",
+    "--sm-font-size-number-lg",
+    "--sm-font-size-number-md",
+    "--sm-font-size-number-xl",
+    "--sm-font-size-title",
+    "--sm-font-size-title-sm",
+    "--sm-font-weight-bold",
+    "--sm-font-weight-regular",
+    "--sm-font-weight-semibold",
+    "--sm-icon-stroke",
+    "--sm-layout-columns",
+    "--sm-layout-gutter",
+    "--sm-layout-margin",
+    "--sm-layout-side-menu-width",
+    "--sm-motion-duration-base",
+    "--sm-motion-duration-fast",
+    "--sm-motion-duration-instant",
+    "--sm-motion-duration-slow",
+    "--sm-motion-easing-enter",
+    "--sm-motion-easing-exit",
+    "--sm-motion-easing-standard",
+    "--sm-radius-full",
+    "--sm-radius-lg",
+    "--sm-radius-md",
+    "--sm-radius-sm",
+    "--sm-radius-xl",
+    "--sm-size-icon-md",
+    "--sm-size-icon-sm",
+    "--sm-size-target-min",
+    "--sm-space-1",
+    "--sm-space-2",
+    "--sm-space-3",
+    "--sm-space-4",
+    "--sm-space-6",
+    "--sm-space-8",
+    "--sm-space-10",
+    "--sm-space-12",
+    "--sm-space-16"
+  ]
+}

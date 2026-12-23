@@ -1,0 +1,9 @@
+.sm-money { display: inline-flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; }
+.sm-money__value { font-family: var(--sm-font-family-ui); font-weight: var(--sm-font-weight-semibold); white-space: nowrap; }
+.sm-money--body .sm-money__value { font-size: var(--sm-font-size-body); line-height: var(--sm-font-line-height-body); }
+.sm-money--small .sm-money__value { font-size: var(--sm-font-size-body-sm); line-height: var(--sm-font-line-height-body-sm); }
+.sm-money--row .sm-money__value { font: var(--sm-font-weight-bold) var(--sm-font-size-number-md) / var(--sm-font-line-height-number-md) var(--sm-font-family-display); }
+/* The total to pay: the whole shillings are large, KES and the cents are small. */
+.sm-money--amount .sm-money__value { font: var(--sm-font-weight-bold) var(--sm-font-size-number-lg) / var(--sm-font-line-height-number-lg) var(--sm-font-family-display); }
+.sm-money--amount .sm-money__minor { font: var(--sm-font-weight-regular) var(--sm-font-size-body-sm) / 1 var(--sm-font-family-ui); }
+.sm-money__note { color: var(--sm-color-text-secondary); font-size: var(--sm-font-size-caption); line-height: var(--sm-font-line-height-caption); }

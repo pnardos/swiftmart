@@ -1,0 +1,18 @@
+# Runs on every pull request once this folder is a GitHub repository.
+name: design-system
+on: [pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run check -w @swiftmart/tokens        # tokens rebuilt and unchanged, counts match source
+      - run: npm run typecheck -w @swiftmart/components
+      - run: npm run lint:tokens -w @swiftmart/components # no raw hex, rgb or px
+      - run: npm test -w @swiftmart/components            # behaviour + axe on every component
+      - run: python3 scripts/check_structure.py packages/components/src --level 4
+      - run: npm run build-storybook -w @swiftmart/components
+      - run: node scripts/ai-manifest.mjs && git diff --exit-code packages/components/dist-ai

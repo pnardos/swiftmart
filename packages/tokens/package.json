@@ -1,0 +1,34 @@
+{
+  "name": "@swiftmart/tokens",
+  "version": "0.3.0",
+  "description": "SwiftMart design tokens (DTCG 2025.10) built to CSS, JS/TS and Android resources",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tz build && node scripts/build-android.mjs",
+    "check": "node scripts/check-tokens.mjs"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@terrazzo/cli": "^2.11.0",
+    "@terrazzo/plugin-css": "^2.11.0",
+    "@terrazzo/plugin-js": "^2.11.0"
+  },
+  "type": "module",
+  "private": true,
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": [
+    "*.css"
+  ]
+}

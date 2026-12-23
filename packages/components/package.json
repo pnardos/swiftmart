@@ -1,0 +1,56 @@
+{
+  "name": "@swiftmart/components",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "SwiftMart React components built from the Figma library and @swiftmart/tokens",
+  "license": "UNLICENSED",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./button": "./src/core/actions/Button/index.ts",
+    "./status-badge": "./src/core/feedback/StatusBadge/index.ts",
+    "./banner": "./src/core/feedback/Banner/index.ts",
+    "./money": "./src/domain/commerce/Money/index.ts",
+    "./payment-part-row": "./src/domain/commerce/PaymentPartRow/index.ts",
+    "./text-field": "./src/core/inputs/TextField/index.ts",
+    "./pin-pad": "./src/core/inputs/PinPad/index.ts",
+    "./sheet": "./src/core/containers/Sheet/index.ts",
+    "./dialog": "./src/core/containers/Dialog/index.ts",
+    "./amount-keypad": "./src/domain/commerce/AmountKeypad/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint:tokens": "node ../../scripts/no-raw-values.mjs src"
+  },
+  "devDependencies": {
+    "@figma/code-connect": "^2.2.0",
+    "@fontsource/bricolage-grotesque": "^5.0.0",
+    "@fontsource/instrument-sans": "^5.3.1",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/react-vite": "^11.1.0",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.3.0",
+    "storybook": "^11.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@swiftmart/tokens": "^0.3.0",
+    "lucide-react": "^1.95.0"
+  }
+}

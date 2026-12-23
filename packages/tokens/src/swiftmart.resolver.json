@@ -1,0 +1,66 @@
+{
+  "name": "SwiftMart",
+  "version": "2025.10",
+  "description": "SwiftMart design tokens. Surface: till (default), store, till-hc. Breakpoint: compact, medium, expanded.",
+  "sets": {
+    "core": {
+      "sources": [
+        {
+          "$ref": "primitives.tokens.json"
+        },
+        {
+          "$ref": "semantic.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "surface": {
+      "contexts": {
+        "till": [],
+        "store": [
+          {
+            "$ref": "modes/store.tokens.json"
+          }
+        ],
+        "till-hc": [
+          {
+            "$ref": "modes/till-hc.tokens.json"
+          }
+        ]
+      },
+      "default": "till"
+    },
+    "breakpoint": {
+      "contexts": {
+        "compact": [
+          {
+            "$ref": "modes/layout-compact.tokens.json"
+          }
+        ],
+        "medium": [
+          {
+            "$ref": "modes/layout-medium.tokens.json"
+          }
+        ],
+        "expanded": [
+          {
+            "$ref": "modes/layout-expanded.tokens.json"
+          }
+        ]
+      },
+      "default": "compact"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/core"
+    },
+    {
+      "$ref": "#/modifiers/surface"
+    },
+    {
+      "$ref": "#/modifiers/breakpoint"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+# SwiftMart design system (0.3.0)
+
+> React components and tokens for a Kenyan grocery till and store. Generated; do not edit.
+
+## Rules
+- Use only the components and semantic tokens below. No raw hex, px or primitive colour tokens.
+- Money: `<Money cents={134000} />` → KES 1,340.00. Integer cents only.
+- Status: StatusBadge (dot + word). Never colour alone.
+- Surfaces: `data-surface="till" | "store" | "till-hc"` on the app root.
+
+## Components
+### Button
+Every action at the till and in the store. Story names match the Figma variants.
+
+`import { Button } from "@swiftmart/components/button";`  · Figma 102:514 · content pattern: Button label
+
+- `label: string` Figma: label. Verb + object, with the amount for money actions ("Refund KES 65.00").
+- `variant?: "primary" | "pay" | "secondary" | "subtle" | "danger" | "quiet-danger" | "ghost"` Figma: tone. pay is mango and only for the action that moves money. One primary or pay per screen; danger for voids and refunds.
+- `size?: "sm" | "md" | "lg"` Figma: size. sm 48, md 56, lg 64 px high.
+- `loading?: boolean` Figma: state=loading. Sets aria-busy; pass the in-progress label, e.g. "Sending…".
+- `fullWidth?: boolean` Stretch to the container width (sheet and action bar buttons).
+
+### Dialog
+Containers/Dialog. One question before an action that can't be undone. Focus starts on the safe choice.
+
+`import { Dialog } from "@swiftmart/components/dialog";`  · Figma 108:766 · content pattern: null
+
+- `open: boolean` 
+- `tone?: "default" | "danger"` Figma: tone. danger only for destructive actions.
+- `title: string` The question: "Void this sale?"
+- `body: string` The effect, with numbers: "All 5 items are removed and no money is taken."
+- `confirmLabel: string` Says what happens: "Void sale". Never OK or Yes.
+- `dismissLabel: string` Keeps things as they are: "Keep sale". Never Cancel alone or No.
+- `onConfirm: () => void` 
+- `onDismiss: () => void` 
+
+### Sheet
+Containers/Sheet. Slides up for payment, refund and approval; focus stays inside. Not for short confirmations (Dialog).
+
+`import { Sheet } from "@swiftmart/components/sheet";`  · Figma 108:772 · content pattern: null
+
+- `open: boolean` 
+- `size?: "half" | "full"` Figma: size.
+- `title: string` 
+- `children: ReactNode` 
+- `actions?: ReactNode` Buttons along the bottom, e.g. Cancel + Send M-Pesa prompt.
+- `onClose: () => void` 
+- `closeBlockedReason?: string` While an M-Pesa prompt is pending, closing is blocked and the sheet says why (Figma spec).
+
+### Banner
+Feedback/Banner. A message about the whole screen that stays until the situation changes. Not for one field (Inline message) or brief confirmations (Toast).
+
+`import { Banner } from "@swiftmart/components/banner";`  · Figma 102:1130 · content pattern: Notification / banner
+
+- `tone: "info" | "success" | "pending" | "danger"` Figma: tone. danger is announced at once (role=alert); the others politely (role=status).
+- `title: string` State in 2–4 words: "You're offline".
+- `children?: ReactNode` What still works or what to do.
+- `action?: ReactNode` Optional action, usually a ghost Button.
+- `className?: string` 
+
+### StatusBadge
+Feedback/Status badge. Sale, Payment part and Refund states. A dot plus a word. Not a button.
+
+`import { StatusBadge } from "@swiftmart/components/status-badge";`  · Figma 2:62 · content pattern: Payment state
+
+- `status: "success" | "pending" | "danger" | "info" | "neutral"` Figma: status.
+- `label: string` Figma: label. Always the state in lexicon words ("Paid", "Checking", "Not paid"), so colour is never the only cue.
+- `className?: string` 
+
+### PinPad
+Inputs/PIN pad. Staff sign-in and manager approval. Digits are never shown; hardware number keys work.
+
+`import { PinPad } from "@swiftmart/components/pin-pad";`  · Figma 16:379 · content pattern: null
+
+- `title: string` "Enter your PIN" or "Manager PIN to approve".
+- `subtitle?: string` Who and where: "Sarah K. · Nairobi CBD till 2".
+- `onComplete: (pin: string) => void` Called with the 4 digits once complete. The pad clears itself; the caller checks the PIN.
+- `triesLeft?: number` Figma: state=error. Tries left after a wrong PIN (from the server).
+- `lockedMessage?: string` Figma: state=locked. Why and until when: "Locked after 3 wrong tries. Ask a manager, or try again at 21:45."
+- `length?: number` 
+
+### TextField
+Inputs/Text field. Single line with label and helper. Not for till amounts (Amount keypad) or long text (Textarea).
+
+`import { TextField } from "@swiftmart/components/text-field";`  · Figma 102:1094 · content pattern: null
+
+- `label: string` Noun, no colon: "Phone number".
+- `type?: "text" | "phone"` Figma: type. phone adds the +254 prefix and a numeric keyboard.
+- `helper?: string` Format or why: "The 9 digits after +254". Hidden while an error shows.
+- `error?: string` Figma: state=error. What to fix: "Enter 9 digits after +254, e.g. 712 345 678".
+
+### AmountKeypad
+Commerce/Amount keypad. Cash tendered and refund amounts; the pad does the sums so the cashier never does.
+
+`import { AmountKeypad } from "@swiftmart/components/amount-keypad";`  · Figma 16:264 · content pattern: null
+
+- `mode: "cash_tender" | "refund_amount"` Figma: mode.
+- `cents: number` Current amount in integer cents (controlled). Keys enter whole shillings.
+- `onChange: (cents: number) => void` 
+- `balanceDueCents?: number` cash_tender: what the shopper still owes, so the pad shows change or what's short.
+- `maxCents?: number` refund_amount: the most that can be refunded (what was paid on this sale).
+
+### Money
+Commerce/Money. Every amount on screen goes through this, so format and tabular figures never drift.
+
+`import { Money } from "@swiftmart/components/money";`  · Figma 15:187 · content pattern: Money formats
+
+- `cents: number` Amount in cents (integer). Negative for refunds; Figma tone=negative follows from the sign.
+- `size?: "small" | "body" | "row" | "amount"` Figma: size. small (14), body (16), row (20, list and line totals), amount (32, the total to pay).
+- `showNote?: boolean` Figma: showNote. Adds "incl. VAT 16%" under a total.
+- `className?: string` 
+
+### PaymentPartRow
+Commerce/Payment part row. One way the shopper pays part of a sale. A sent prompt has no buttons: it can't be cancelled (agreed 2026-12-23). The state change is announced in a live region.
+
+`import { PaymentPartRow } from "@swiftmart/components/payment-part-row";`  · Figma 2:175 · content pattern: Payment state
+
+- `method: "mpesa" | "cash" | "card"` Figma: method.
+- `state: "draft" | "prompt_sent" | "checking" | "confirmed" | "failed" | "cancelled" | "reversed"` Figma: state. Follows the Payment part state machine; cash has no prompt_sent or checking.
+- `cents: number` Amount of this part in cents.
+- `phone?: string` Shopper's phone for M-Pesa; shown masked.
+- `code?: string` Confirmation code (M-Pesa) or approval code (card). Required when confirmed.
+- `reason?: string` Why it failed, in plain words: "Shopper cancelled the prompt".
+- `secondsLeft?: number` Seconds left on the prompt (prompt_sent).
+- `onSend?: () => void` draft → send the prompt (M-Pesa/card) or confirm cash.
+- `onCheckStatus?: () => void` checking → ask the provider again.
+- `onRetry?: () => void` failed → try again.
+- `anotherPromptPending?: boolean` True while another M-Pesa part of the same sale is prompt_sent or checking: Send is withheld.
+- `className?: string` 
+
+## Semantic tokens
+`--sm-border-width-accent` · `--sm-border-width-default` · `--sm-border-width-focus` · `--sm-border-width-selected` · `--sm-color-bg-canvas` · `--sm-color-bg-inverse` · `--sm-color-bg-inverse-raised` · `--sm-color-bg-subtle` · `--sm-color-bg-surface` · `--sm-color-border-focus` · `--sm-color-border-strong` · `--sm-color-border-subtle` · `--sm-color-brand-accent` · `--sm-color-brand-accent-hover` · `--sm-color-brand-accent-soft` · `--sm-color-brand-default` · `--sm-color-brand-hover` · `--sm-color-overlay-scrim` · `--sm-color-status-danger-bg` · `--sm-color-status-danger-fg` · `--sm-color-status-info-bg` · `--sm-color-status-info-fg` · `--sm-color-status-neutral-bg` · `--sm-color-status-neutral-fg` · `--sm-color-status-pending-bg` · `--sm-color-status-pending-fg` · `--sm-color-status-success-bg` · `--sm-color-status-success-fg` · `--sm-color-text-accent` · `--sm-color-text-disabled` · `--sm-color-text-on-accent` · `--sm-color-text-on-brand` · `--sm-color-text-on-inverse` · `--sm-color-text-on-inverse-muted` · `--sm-color-text-primary` · `--sm-color-text-secondary` · `--sm-density-card-padding` · `--sm-density-control-height` · `--sm-density-list-gap` · `--sm-density-row-height` · `--sm-elevation-overlay` · `--sm-elevation-raised` · `--sm-font-family-display` · `--sm-font-family-ui` · `--sm-font-feature-tabular` · `--sm-font-line-height-amount` · `--sm-font-line-height-body` · `--sm-font-line-height-body-sm` · `--sm-font-line-height-caption` · `--sm-font-line-height-display` · `--sm-font-line-height-heading-hero` · `--sm-font-line-height-heading-lg` · `--sm-font-line-height-heading-md` · `--sm-font-line-height-heading-sm` · `--sm-font-line-height-number-lg` · `--sm-font-line-height-number-md` · `--sm-font-line-height-number-xl` · `--sm-font-line-height-title` · `--sm-font-line-height-title-sm` · `--sm-font-size-amount` · `--sm-font-size-body` · `--sm-font-size-body-sm` · `--sm-font-size-caption` · `--sm-font-size-display` · `--sm-font-size-heading-hero` · `--sm-font-size-heading-lg` · `--sm-font-size-heading-md` · `--sm-font-size-heading-sm` · `--sm-font-size-number-lg` · `--sm-font-size-number-md` · `--sm-font-size-number-xl` · `--sm-font-size-title` · `--sm-font-size-title-sm` · `--sm-font-weight-bold` · `--sm-font-weight-regular` · `--sm-font-weight-semibold` · `--sm-icon-stroke` · `--sm-layout-columns` · `--sm-layout-gutter` · `--sm-layout-margin` · `--sm-layout-side-menu-width` · `--sm-motion-duration-base` · `--sm-motion-duration-fast` · `--sm-motion-duration-instant` · `--sm-motion-duration-slow` · `--sm-motion-easing-enter` · `--sm-motion-easing-exit` · `--sm-motion-easing-standard` · `--sm-radius-full` · `--sm-radius-lg` · `--sm-radius-md` · `--sm-radius-sm` · `--sm-radius-xl` · `--sm-size-icon-md` · `--sm-size-icon-sm` · `--sm-size-target-min` · `--sm-space-1` · `--sm-space-2` · `--sm-space-3` · `--sm-space-4` · `--sm-space-6` · `--sm-space-8` · `--sm-space-10` · `--sm-space-12` · `--sm-space-16`

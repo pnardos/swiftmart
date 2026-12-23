@@ -1,0 +1,1 @@
+.sm-scrim { position: fixed; inset: 0; background: var(--sm-color-overlay-scrim); display: flex; z-index: 100; }

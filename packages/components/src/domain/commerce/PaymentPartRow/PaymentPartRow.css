@@ -1,0 +1,19 @@
+.sm-ppr {
+  display: grid; grid-template-columns: auto 1fr auto; column-gap: var(--sm-space-3); align-items: start;
+  padding: var(--sm-density-card-padding);
+  background: var(--sm-color-bg-surface);
+  border: var(--sm-border-width-default) solid var(--sm-color-border-subtle);
+  border-radius: var(--sm-radius-lg);
+}
+/* Height rule from Figma: active states share one minimum height, settled states another,
+   so a split-payment list changes height only once, when a part settles. */
+.sm-ppr--active { min-block-size: calc(var(--sm-size-target-min) * 3); }
+.sm-ppr--settled { min-block-size: calc(var(--sm-size-target-min) * 2); }
+.sm-ppr__icon { inline-size: var(--sm-size-icon-md); block-size: var(--sm-size-icon-md); color: var(--sm-color-text-secondary); }
+.sm-ppr__main { display: grid; gap: var(--sm-space-1); min-inline-size: 0; }
+.sm-ppr__head { display: flex; align-items: center; gap: var(--sm-space-2); flex-wrap: wrap; }
+.sm-ppr__method { font: var(--sm-font-weight-semibold) var(--sm-font-size-body) / var(--sm-font-line-height-body) var(--sm-font-family-ui); }
+.sm-ppr__detail { margin: 0; color: var(--sm-color-text-secondary); font: var(--sm-font-weight-regular) var(--sm-font-size-body-sm) / var(--sm-font-line-height-body-sm) var(--sm-font-family-ui); }
+.sm-ppr__action { margin-block-start: var(--sm-space-2); }
+.sm-ppr--failed { border-color: var(--sm-color-status-danger-fg); }
+.sm-ppr--cancelled .sm-ppr__amount, .sm-ppr--reversed .sm-ppr__amount { color: var(--sm-color-text-secondary); }

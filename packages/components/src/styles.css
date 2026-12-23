@@ -1,0 +1,13 @@
+/* Entry stylesheet: generated tokens, fonts, then base rules. Components import their own CSS. */
+@import "@swiftmart/tokens/tokens.css";
+@import "@fontsource/instrument-sans/400.css";
+@import "@fontsource/instrument-sans/600.css";
+@import "@fontsource/bricolage-grotesque/700.css";
+:root, [data-surface] {
+  font-family: var(--sm-font-family-ui), system-ui, sans-serif;
+  color: var(--sm-color-text-primary);
+  background: var(--sm-color-bg-canvas);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --sm-motion-duration-fast: 0ms; --sm-motion-duration-base: 0ms; --sm-motion-duration-slow: 0ms; }
+}

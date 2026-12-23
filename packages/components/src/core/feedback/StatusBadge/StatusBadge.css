@@ -1,0 +1,13 @@
+.sm-badge {
+  display: inline-flex; align-items: center; gap: var(--sm-space-1);
+  padding: var(--sm-space-1) var(--sm-space-2);
+  border-radius: var(--sm-radius-full);
+  font: var(--sm-font-weight-semibold) var(--sm-font-size-body-sm) / var(--sm-font-line-height-body-sm) var(--sm-font-family-ui);
+  white-space: nowrap;
+}
+.sm-badge__dot { inline-size: var(--sm-space-2); block-size: var(--sm-space-2); border-radius: var(--sm-radius-full); background: currentColor; }
+.sm-badge--success { background: var(--sm-color-status-success-bg); color: var(--sm-color-status-success-fg); }
+.sm-badge--pending { background: var(--sm-color-status-pending-bg); color: var(--sm-color-status-pending-fg); }
+.sm-badge--danger  { background: var(--sm-color-status-danger-bg);  color: var(--sm-color-status-danger-fg); }
+.sm-badge--info    { background: var(--sm-color-status-info-bg);    color: var(--sm-color-status-info-fg); }
+.sm-badge--neutral { background: var(--sm-color-status-neutral-bg); color: var(--sm-color-status-neutral-fg); }

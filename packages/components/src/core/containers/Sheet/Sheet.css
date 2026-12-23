@@ -1,0 +1,24 @@
+.sm-sheet-scrim { align-items: flex-end; justify-content: center; }
+.sm-sheet {
+  display: flex; flex-direction: column; inline-size: 100%; max-inline-size: calc(var(--sm-space-16) * 9);
+  background: var(--sm-color-bg-surface); color: var(--sm-color-text-primary);
+  border-start-start-radius: var(--sm-radius-xl); border-start-end-radius: var(--sm-radius-xl);
+  box-shadow: var(--sm-elevation-overlay); outline: none;
+  animation: sm-sheet-in var(--sm-motion-duration-base) var(--sm-motion-easing-enter);
+}
+.sm-sheet--half { max-block-size: 60vh; }
+.sm-sheet--full { block-size: 100vh; border-radius: 0; max-inline-size: none; }
+.sm-sheet__head { display: flex; align-items: center; gap: var(--sm-space-2); padding: var(--sm-space-4) var(--sm-space-4) var(--sm-space-2) var(--sm-space-6); }
+.sm-sheet__title { flex: 1; margin: 0; font: var(--sm-font-weight-bold) var(--sm-font-size-heading-md) / var(--sm-font-line-height-heading-md) var(--sm-font-family-display); }
+.sm-sheet__close {
+  inline-size: var(--sm-size-target-min); block-size: var(--sm-size-target-min); display: grid; place-items: center;
+  border: 0; border-radius: var(--sm-radius-full); background: var(--sm-color-bg-subtle); color: var(--sm-color-text-primary); cursor: pointer;
+}
+.sm-sheet__close:disabled { color: var(--sm-color-text-disabled); cursor: not-allowed; }
+.sm-sheet__blocked { margin: 0 var(--sm-space-6); padding: var(--sm-space-2) var(--sm-space-3); border-radius: var(--sm-radius-md);
+  background: var(--sm-color-status-pending-bg); color: var(--sm-color-status-pending-fg); font-size: var(--sm-font-size-body-sm); line-height: var(--sm-font-line-height-body-sm); }
+.sm-sheet__body { flex: 1; overflow: auto; padding: var(--sm-space-4) var(--sm-space-6); }
+.sm-sheet__actions { display: flex; gap: var(--sm-space-3); padding: var(--sm-space-4) var(--sm-space-6) var(--sm-space-6); }
+.sm-sheet__actions > * { flex: 1; }
+@keyframes sm-sheet-in { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .sm-sheet { animation: none; } }

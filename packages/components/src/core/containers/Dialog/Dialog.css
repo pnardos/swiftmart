@@ -1,0 +1,11 @@
+.sm-dialog-scrim { align-items: center; justify-content: center; padding: var(--sm-space-4); }
+.sm-dialog {
+  inline-size: 100%; max-inline-size: calc(var(--sm-space-16) * 10); padding: var(--sm-space-6);
+  background: var(--sm-color-bg-surface); color: var(--sm-color-text-primary);
+  border-radius: var(--sm-radius-xl); box-shadow: var(--sm-elevation-overlay);
+}
+.sm-dialog__title { margin: 0 0 var(--sm-space-2); font: var(--sm-font-weight-bold) var(--sm-font-size-heading-lg) / var(--sm-font-line-height-heading-lg) var(--sm-font-family-display); }
+.sm-dialog__body { margin: 0 0 var(--sm-space-6); color: var(--sm-color-text-secondary); font-size: var(--sm-font-size-body); line-height: var(--sm-font-line-height-body); }
+/* Two equal buttons, main action on the right. They stack when the words need the room. */
+.sm-dialog__actions { display: flex; gap: var(--sm-space-3); flex-wrap: wrap; }
+.sm-dialog__actions > * { flex: 1 1 calc(var(--sm-space-16) * 3); }

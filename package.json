@@ -1,0 +1,13 @@
+{
+  "name": "swiftmart-design-system",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @swiftmart/tokens && npm run build-storybook -w @swiftmart/components && node scripts/ai-manifest.mjs",
+    "check": "npm run check -w @swiftmart/tokens && npm run typecheck -w @swiftmart/components && npm run lint:tokens -w @swiftmart/components && npm test -w @swiftmart/components && python3 scripts/check_structure.py packages/components/src --level 4"
+  }
+}

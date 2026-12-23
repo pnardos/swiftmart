@@ -1,0 +1,13 @@
+.sm-banner {
+  display: flex; align-items: flex-start; gap: var(--sm-space-3);
+  padding: var(--sm-space-4);
+  border-radius: var(--sm-radius-md);
+}
+.sm-banner__icon { flex: none; inline-size: var(--sm-size-icon-md); block-size: var(--sm-size-icon-md); }
+.sm-banner__text { flex: 1; min-inline-size: 0; }
+.sm-banner__title { margin: 0; font: var(--sm-font-weight-semibold) var(--sm-font-size-body) / var(--sm-font-line-height-body) var(--sm-font-family-ui); }
+.sm-banner__body { color: var(--sm-color-text-primary); font: var(--sm-font-weight-regular) var(--sm-font-size-body-sm) / var(--sm-font-line-height-body-sm) var(--sm-font-family-ui); }
+.sm-banner--info    { background: var(--sm-color-status-info-bg);    color: var(--sm-color-status-info-fg); }
+.sm-banner--success { background: var(--sm-color-status-success-bg); color: var(--sm-color-status-success-fg); }
+.sm-banner--pending { background: var(--sm-color-status-pending-bg); color: var(--sm-color-status-pending-fg); }
+.sm-banner--danger  { background: var(--sm-color-status-danger-bg);  color: var(--sm-color-status-danger-fg); }

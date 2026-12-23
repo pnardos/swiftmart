@@ -1,0 +1,155 @@
+{
+  "color": {
+    "bg": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{color.white}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{color.white}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.hc.bg-subtle}"
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.base.ink}"
+      },
+      "inverse-raised": {
+        "$type": "color",
+        "$value": "{color.base.ink-2}"
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.hc.text-primary}"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.hc.text-secondary}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.hc.text-disabled}"
+      },
+      "on-brand": {
+        "$type": "color",
+        "$value": "{color.white}"
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{color.base.ink}"
+      },
+      "on-inverse": {
+        "$type": "color",
+        "$value": "{color.white}"
+      },
+      "on-inverse-muted": {
+        "$type": "color",
+        "$value": "{color.white}"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.base.mango}"
+      }
+    },
+    "border": {
+      "strong": {
+        "$type": "color",
+        "$value": "{color.hc.border-strong}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.hc.border-strong}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.hc.border-focus}"
+      }
+    },
+    "brand": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.hc.text-primary}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.hc.text-secondary}"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.base.mango}",
+        "$description": "Mango. Marks the action that moves money. Never a status."
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{color.base.mango-deep}"
+      },
+      "accent-soft": {
+        "$type": "color",
+        "$value": "{color.base.mango-soft}"
+      }
+    },
+    "status": {
+      "success": {
+        "fg": {
+          "$type": "color",
+          "$value": "{color.hc.status-success-fg}"
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "{color.base.green-bg}"
+        }
+      },
+      "pending": {
+        "fg": {
+          "$type": "color",
+          "$value": "{color.hc.status-pending-fg}"
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "{color.base.amber-bg}"
+        }
+      },
+      "danger": {
+        "fg": {
+          "$type": "color",
+          "$value": "{color.hc.status-danger-fg}"
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "{color.base.red-bg}"
+        }
+      },
+      "info": {
+        "fg": {
+          "$type": "color",
+          "$value": "{color.hc.border-focus}"
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "{color.base.blue-bg}"
+        }
+      },
+      "neutral": {
+        "fg": {
+          "$type": "color",
+          "$value": "{color.hc.text-secondary}"
+        },
+        "bg": {
+          "$type": "color",
+          "$value": "{color.hc.bg-subtle}"
+        }
+      }
+    },
+    "overlay": {
+      "scrim": {
+        "$type": "color",
+        "$value": "{color.alpha.black-64}"
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+/* Shared focus ring: 2 px border.focus, outside, never changes size (border/width/focus). */
+.sm-focusable:focus-visible {
+  outline: var(--sm-border-width-focus) solid var(--sm-color-border-focus);
+  outline-offset: var(--sm-border-width-focus);
+}

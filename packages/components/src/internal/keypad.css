@@ -1,0 +1,16 @@
+/* Shared key grid for PIN pad and Amount keypad (Figma Number key, 68 px high). */
+.sm-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sm-space-2); }
+.sm-key {
+  min-block-size: calc(var(--sm-space-16) + var(--sm-space-1));
+  border: var(--sm-border-width-default) solid var(--sm-color-border-subtle); border-radius: var(--sm-radius-md);
+  background: var(--sm-color-bg-surface); color: var(--sm-color-text-primary); cursor: pointer;
+  font: var(--sm-font-weight-bold) var(--sm-font-size-heading-lg) / var(--sm-font-line-height-heading-lg) var(--sm-font-family-display);
+  font-variant-numeric: tabular-nums; display: grid; place-items: center;
+}
+.sm-key:active:not(:disabled) { background: var(--sm-color-border-subtle); }
+/* On a white sheet or dialog the keys take the page grey, as in Figma (surface=canvas). */
+.sm-sheet .sm-key, .sm-dialog .sm-key { background: var(--sm-color-bg-canvas); }
+/* High contrast: keys need an edge, so the grey fill is not the only cue. */
+[data-surface="till-hc"] .sm-key { border-color: var(--sm-color-border-strong); }
+.sm-key:disabled { color: var(--sm-color-text-disabled); background: transparent; cursor: not-allowed; }
+.sm-key--quiet { border-color: transparent; background: transparent; }
